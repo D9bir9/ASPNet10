@@ -19,8 +19,8 @@ namespace EmptyAPI
             Dictionary<string, StringValues> loginpairs = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(requestBody);
             if (loginpairs.ContainsKey("email") && loginpairs.ContainsKey("password"))
             {
-                string email = loginpairs["email"][0].ToString();
-                string password = loginpairs["password"][0].ToString();
+                string email = loginpairs["email"][0]!.ToString();
+                string password = loginpairs["password"][0]!.ToString();
 
                 if (email == USERMAIL && password == PASSWORD)
                 {
