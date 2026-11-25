@@ -50,6 +50,13 @@ app.Map("sales-report/{year:int:min(1900)}/{month:months}", async context =>
     string? month = Convert.ToString(context.Request.RouteValues["month"]);
     await context.Response.WriteAsync($"sales report - {year}-{month}");
 });
+
+// E.g: sales-report/2024/jan
+app.Map("sales-report/2024/jan", async context =>
+{
+    await context.Response.WriteAsync("sales report - 2024 - january");
+});
+
 // E.g: daily-digest-report/{reportdate}
 app.Map("daily-digest-report/{reportdate:datetime}", async context =>
 {
