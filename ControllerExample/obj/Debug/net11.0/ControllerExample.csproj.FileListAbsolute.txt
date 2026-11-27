@@ -41,3 +41,4 @@
 /home/dabi/Desktop/ASPNet10/ControllerExample/obj/Debug/net11.0/ControllerExample.genruntimeconfig.cache
 /home/dabi/Desktop/ASPNet10/ControllerExample/obj/Debug/net11.0/ref/ControllerExample.dll
 /home/dabi/Desktop/ASPNet10/ControllerExample/obj/Debug/net11.0/Controll.FD7DC6D8.Up2Date
+/home/dabi/Desktop/ASPNet10/ControllerExample/obj/Debug/net11.0/compressed/dvkz30nr27-{0}-inqwqwo5gg-inqwqwo5gg.gz

@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using ControllerExample.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -26,15 +27,40 @@ namespace ControllerExample.Controllers
                 LastName = "Smith",
                 Age = 25
             };
-            return new JsonResult(person);
+            return Json(person);
+            //return new JsonResult(person);
             //return "{\"Key\":\"Value\"}";
         }
 
-        [Route("contact-us/{mobile:regex(^\\d{{10}}$)}")]
-        public string Contact()
+        //VirtualFileResult                                         PhysicalFileResult
+        // - Represents a file within the WebRoot                       - Represents a file that is not
+        //   ('wwwroot' by default) folder.                               necessarily part of the project folder.
+        // - Used when the file is present in the                       - Used when the file is present outside 
+        //   Webroot folder.                                              the webroot folder.
+
+        // return new VirtualFileResult("file                       return new PhysicalFileResult("file
+        // relative path", "content type");                         absolute path", "content type")
+        //              or                                                        or
+        // return File("file relative path",                        return PhysicalFile("file absolute
+        // "content type");                                         path", "content type");
+        [Route("file-download")]
+        public VirtualFileResult FileDownload()
         {
-            return "Hello world Contact";
+            return new VirtualFileResult("/1mb.pdf", "application/pdf");
         }
+
+        [Route("file-download2")]
+        public PhysicalFileResult FileDownload2()
+        {
+            return new PhysicalFileResult("/home/dabi/Desktop/ASPNet10/StaticFiles/myroot/600-kb.jpg", "image/jpeg");
+        }
+
+        // FileContentResult
+        // - Represents a file from the byte[].
+        // - Used when a part of the file or byte[] from another data source has to be sent as response.
+        // return new FileContentResult(byte_array, "content type");
+        // or
+        // return File(byte_array, "content-type");
 
     }
 }
