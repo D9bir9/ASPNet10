@@ -46,13 +46,16 @@ namespace ControllerExample.Controllers
         [Route("file-download")]
         public VirtualFileResult FileDownload()
         {
-            return new VirtualFileResult("/1mb.pdf", "application/pdf");
+                        
+            return File("/1mb.pdf", "application/pdf");
+            // return new VirtualFileResult("/1mb.pdf", "application/pdf");
         }
 
         [Route("file-download2")]
         public PhysicalFileResult FileDownload2()
         {
-            return new PhysicalFileResult("/home/dabi/Desktop/ASPNet10/StaticFiles/myroot/600-kb.jpg", "image/jpeg");
+            return PhysicalFile("/home/dabi/Desktop/ASPNet10/StaticFiles/myroot/600-kb.jpg", "image/jpeg");
+            // return new PhysicalFileResult("/home/dabi/Desktop/ASPNet10/StaticFiles/myroot/600-kb.jpg", "image/jpeg");
         }
 
         // FileContentResult
@@ -61,6 +64,14 @@ namespace ControllerExample.Controllers
         // return new FileContentResult(byte_array, "content type");
         // or
         // return File(byte_array, "content-type");
+
+        [Route("file-download3")]
+        public FileContentResult FileDownload3()
+        {
+            byte[] bytes = System.IO.File.ReadAllBytes("/home/dabi/Desktop/ASPNet10/StaticFiles/myroot/600-kb.jpg");
+            //return new FileContentResult(bytes, "image/jpeg");
+            return File(bytes, "image/jpeg");
+        }
 
     }
 }
