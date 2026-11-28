@@ -10,14 +10,12 @@ namespace IActionResultExample.Controllers
             // Book Id should be supplied
             if (!Request.Query.ContainsKey("bookid"))
             {
-                Response.StatusCode = 400;
-                return Content("Book id is not supplied");
+                return BadRequest("Book id is not supplied");
             }
 
             if (String.IsNullOrEmpty(Convert.ToString(Request.Query["bookid"])))
             {
-                Response.StatusCode = 400;
-                return Content("Book id can't be null or empty");
+                return BadRequest("Book id can't be null or empty");
             }
 
             // Book id should be between 1 to 1000
@@ -25,20 +23,19 @@ namespace IActionResultExample.Controllers
 
             if (bookId <= 0)
             {
-                Response.StatusCode = 400;
-                return Content("Book id can't be less than or equal to zero");
+                return BadRequest("Book id can't be less than or equal to zero");
             }
             if (bookId > 1000)
             {
-                Response.StatusCode = 400;
-                return Content("Book id can't be greater than 1000");
+                //return new BadRequestResult();
+                return NotFound("Book id can't be greater than 1000");
             }
 
             // isloggedin should be true
             if (!Convert.ToBoolean(Request.Query["isloggedin"]))
             {
-                Response.StatusCode = 401;
-                return Content("User must be authenticated");
+                //return new UnauthorizedResult();
+                return Unauthorized("User must be authenticated");
             }
 
             return File("/example.pdf", "applcation/pdf");
