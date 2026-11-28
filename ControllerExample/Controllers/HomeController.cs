@@ -66,12 +66,18 @@ namespace ControllerExample.Controllers
         // return File(byte_array, "content-type");
 
         [Route("file-download3")]
-        public FileContentResult FileDownload3()
+        public IActionResult FileDownload3()
         {
             byte[] bytes = System.IO.File.ReadAllBytes("/home/dabi/Desktop/ASPNet10/StaticFiles/myroot/600-kb.jpg");
-            //return new FileContentResult(bytes, "image/jpeg");
+            //return new FileContentResult(bytes, "image/jpeg");`   
             return File(bytes, "image/jpeg");
         }
+
+        // IActionResult
+        // It is the parent interface for all action result classes such as Content Result,
+        // JsonResult, RedirectionResult, StatusCodeResult, ViewResult etc.
+
+        // By mentioning the return type as IActionResult, you can return either of the subtypes of IActionResult
 
     }
 }
